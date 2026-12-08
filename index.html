@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>عريس الجنة فى الاسمرات</title>
+<meta name="theme-color" content="#0d1420" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="عريس الجنة" />
+<meta name="description" content="لعبة موتوسيكل ثلاثية الأبعاد داخل مدينة الأسمرات" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="icon" href="./favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon-180.png" />
+<link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+<div id="app">
+  <canvas id="scene"></canvas>
+  <div id="vignette"></div>
+
+  <!-- ============ HUD ============ -->
+  <div id="hud" class="hidden">
+    <div id="hud-top">
+      <button id="btn-pause" aria-label="إيقاف">⏸</button>
+      <div id="mission-card">
+        <div class="mc-row">
+          <span id="mission-icon">🎯</span>
+          <span id="mission-title">استعد…</span>
+        </div>
+        <div class="mc-sub"><span id="mission-dist">—</span> · <span id="mission-time">0:00</span></div>
+        <div id="mission-bar"><i id="mission-bar-fill"></i></div>
+      </div>
+      <div id="minimap-wrap"><canvas id="minimap" width="240" height="240"></canvas></div>
+    </div>
+
+    <!-- speed + nitro, top of the screen -->
+    <div id="dash">
+      <div id="dash-row">
+        <div id="speedo-num"><b id="speed-val">0</b><small>كم/س</small></div>
+        <div id="gear-chip"><b id="gear-val">1</b><small>غيار</small></div>
+      </div>
+      <div id="speedo-track"><i id="speedo-fill"></i></div>
+      <div id="nitro-track"><i id="nitro-fill"></i></div>
+    </div>
+
+    <div id="score-strip">
+      <span id="money">0</span> ج.م
+      <span class="sep">|</span>
+      <span id="deliveries">0</span> توصيلة
+    </div>
+
+    <div id="toast-holder"></div>
+
+    <!-- controls: steering left, drive stack right, nitro centre -->
+    <div id="controls">
+      <div class="steer-pad">
+        <button class="btn steer" id="btn-left" aria-label="شمال">◀</button>
+        <button class="btn steer" id="btn-right" aria-label="يمين">▶</button>
+      </div>
+      <button class="btn round nitro" id="btn-nitro" aria-label="نيترو">⚡</button>
+      <div class="drive-pad">
+        <button class="btn round drive up" id="btn-up" aria-label="يزوّد السرعة">▲</button>
+        <button class="btn round drive stop" id="btn-stop" aria-label="ستوب">■</button>
+        <button class="btn round drive back" id="btn-back" aria-label="رجوع">▼</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ START ============ -->
+  <div id="start">
+    <div class="start-inner">
+      <div class="crest">🏍️</div>
+      <h1>عريس الجنة<br /><span>فى الاسمرات</span></h1>
+      <p class="tag">وصل الطلبات في شوارع المدينة… واجمع أكتر فلوس</p>
+      <button id="btn-play">يلا نطلع</button>
+      <div class="start-row">
+        <button id="btn-sound" class="ghost">الصوت: شغال</button>
+        <button id="btn-quality" class="ghost">الجودة: تلقائي</button>
+      </div>
+      <div class="start-row" style="margin-top:8px">
+        <button id="btn-help" class="ghost">طريقة اللعب</button>
+      </div>
+      <button id="btn-install" class="install hidden">ثبّت اللعبة على الموبايل</button>
+      <div class="hint">الموتوسيكل ماشي لوحده… يمين وشمال من الشمال، والسرعة والستوب والرجوع من اليمين.</div>
+    </div>
+  </div>
+
+  <div id="install-help" class="hidden">
+    <div class="help-inner">
+      <h2>تثبيت اللعبة</h2>
+      <p id="install-help-text"></p>
+      <button id="btn-install-close">تمام</button>
+    </div>
+  </div>
+
+  <div id="help" class="hidden">
+    <div class="help-inner">
+      <h2>طريقة اللعب</h2>
+      <ul>
+        <li>الموتوسيكل ماشي لوحده على طول، إنت بس بتتحكم في اتجاهه وسرعته.</li>
+        <li>يمين الشاشة من فوق لتحت: ▲ يزوّد السرعة، ■ ستوب، ▼ رجوع لورا.</li>
+        <li>الشمال: ◀ ▶ للاتجاه. النيترو في النص (⚡).</li>
+        <li>وصل للعلامة 🎯 قبل الوقت ما يخلص وخد فلوسك.</li>
+        <li>الكمبيوتر: → يمين، ← شمال، ↑ يزوّد، ↓ ستوب، Shift نيترو.</li>
+      </ul>
+      <button id="btn-help-close">فهمت</button>
+    </div>
+  </div>
+
+  <!-- ============ PAUSE ============ -->
+  <div id="pause" class="hidden">
+    <div class="pause-inner">
+      <h2>وقفة</h2>
+      <button id="btn-resume">كمّل</button>
+      <button id="btn-restart" class="ghost">من الأول</button>
+    </div>
+  </div>
+
+  <div id="loading"><div class="spinner"></div><span id="loading-text">بنجهز الاسمرات…</span></div>
+</div>
+<script type="module" src="./js/app.min.js"></script>
+</body>
+</html>
