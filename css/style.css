@@ -209,3 +209,7 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#0b111a;
 #map-canvas{display:block;border-radius:18px;border:1px solid rgba(255,255,255,.18);
   box-shadow:0 14px 40px rgba(0,0,0,.55);max-width:86vw;max-height:78vh}
 .map-foot{font-size:11px;opacity:.6}
+
+#load-bar{width:180px;height:8px;border-radius:5px;background:rgba(255,255,255,.14);overflow:hidden;margin-top:2px}
+#load-fill{display:block;height:100%;width:10%;border-radius:5px;background:linear-gradient(90deg,#7bd389,#ffd166);transition:width .25s ease}
+#load-pct{font-size:12px;opacity:.78;font-variant-numeric:tabular-nums}
