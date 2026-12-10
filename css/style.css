@@ -213,3 +213,12 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#0b111a;
 #load-bar{width:180px;height:8px;border-radius:5px;background:rgba(255,255,255,.14);overflow:hidden;margin-top:2px}
 #load-fill{display:block;height:100%;width:10%;border-radius:5px;background:linear-gradient(90deg,#7bd389,#ffd166);transition:width .25s ease}
 #load-pct{font-size:12px;opacity:.78;font-variant-numeric:tabular-nums}
+
+#start.waiting{pointer-events:none}
+#loading{inset:auto 0 calc(16px + var(--safe-b)) 0;margin:0 auto;width:min(268px,80%);height:auto;
+  padding:10px 14px;border-radius:16px;flex-direction:row;gap:10px;background:rgba(10,16,24,.92);
+  border:1px solid rgba(255,255,255,.16);box-shadow:0 10px 26px rgba(0,0,0,.5);z-index:60;font-size:12px}
+#loading .spinner{width:18px;height:18px;border-width:2px;flex:0 0 18px}
+#loading-text{flex:1 1 auto;font-size:12px}
+#load-bar{width:56px;height:6px;margin:0;flex:0 0 56px}
+#load-pct{font-size:11px;opacity:.8;flex:0 0 auto}
