@@ -25,16 +25,22 @@
   <!-- ============ HUD ============ -->
   <div id="hud" class="hidden">
     <div id="hud-top">
-      <button id="btn-pause" aria-label="إيقاف">⏸</button>
+      <div id="hud-left">
+        <button id="btn-pause" aria-label="إيقاف">⏸</button>
+        <button id="btn-settings" aria-label="الإعدادات">⚙</button>
+        <button id="btn-tod" aria-label="نهاري / ليلي"><span data-tod-icon>☀️</span></button>
+      </div>
       <div id="mission-card">
         <div class="mc-row">
-          <span id="mission-icon">🎯</span>
-          <span id="mission-title">استعد…</span>
+          <span id="mission-icon">🏍️</span>
+          <span id="mission-title">تجول حر</span>
         </div>
-        <div class="mc-sub"><span id="mission-dist">—</span> · <span id="mission-time">0:00</span></div>
-        <div id="mission-bar"><i id="mission-bar-fill"></i></div>
+        <div class="mc-sub"><span id="mission-area">الأسمرات</span></div>
       </div>
-      <div id="minimap-wrap"><canvas id="minimap" width="240" height="240"></canvas></div>
+      <div id="minimap-wrap" role="button" tabindex="0" aria-label="الخريطة">
+        <canvas id="minimap" width="360" height="360"></canvas>
+        <span id="map-zoom">⤢</span>
+      </div>
     </div>
 
     <!-- speed + nitro, top of the screen -->
@@ -45,12 +51,6 @@
       </div>
       <div id="speedo-track"><i id="speedo-fill"></i></div>
       <div id="nitro-track"><i id="nitro-fill"></i></div>
-    </div>
-
-    <div id="score-strip">
-      <span id="money">0</span> ج.م
-      <span class="sep">|</span>
-      <span id="deliveries">0</span> توصيلة
     </div>
 
     <div id="toast-holder"></div>
@@ -72,16 +72,13 @@
 
   <!-- ============ START ============ -->
   <div id="start">
+    <button id="btn-settings-start" aria-label="الإعدادات">⚙</button>
     <div class="start-inner">
       <div class="crest">🏍️</div>
       <h1>عريس الجنة<br /><span>فى الاسمرات</span></h1>
-      <p class="tag">وصل الطلبات في شوارع المدينة… واجمع أكتر فلوس</p>
+      <p class="tag">تجول حر في شوارع المدينة… من الميدان للكورنيش</p>
       <button id="btn-play">يلا نطلع</button>
       <div class="start-row">
-        <button id="btn-sound" class="ghost">الصوت: شغال</button>
-        <button id="btn-quality" class="ghost">الجودة: تلقائي</button>
-      </div>
-      <div class="start-row" style="margin-top:8px">
         <button id="btn-help" class="ghost">طريقة اللعب</button>
       </div>
       <button id="btn-install" class="install hidden">ثبّت اللعبة على الموبايل</button>
@@ -104,10 +101,34 @@
         <li>الموتوسيكل ماشي لوحده على طول، إنت بس بتتحكم في اتجاهه وسرعته.</li>
         <li>يمين الشاشة من فوق لتحت: ▲ يزوّد السرعة، ■ ستوب، ▼ رجوع لورا.</li>
         <li>الشمال: ◀ ▶ للاتجاه. النيترو في النص (⚡).</li>
-        <li>وصل للعلامة 🎯 قبل الوقت ما يخلص وخد فلوسك.</li>
+        <li>اللعبة تجول حر: اتفسح في مناطق الأسمرات كلها والكورنيش اللي حوالين المدينة.</li>
+        <li>دوس على الخريطة الصغيرة تشوف الأسمرات كلها ومكانك فيها.</li>
+        <li>زرار ☀️/🌙 بيغيّر الوضع نهار أو ليل، والترس ⚙ فيه باقي الإعدادات.</li>
         <li>الكمبيوتر: → يمين، ← شمال، ↑ يزوّد، ↓ ستوب، Shift نيترو.</li>
       </ul>
       <button id="btn-help-close">فهمت</button>
+    </div>
+  </div>
+
+  <!-- ============ SETTINGS ============ -->
+  <div id="settings" class="hidden">
+    <div class="settings-inner">
+      <h2>الإعدادات</h2>
+      <div id="settings-body"></div>
+      <button id="btn-settings-reset" class="ghost">إعادة الضبط</button>
+      <button id="btn-settings-close">تمام</button>
+    </div>
+  </div>
+
+  <!-- ============ FULL MAP ============ -->
+  <div id="map-full" class="hidden">
+    <div class="map-inner">
+      <div class="map-head">
+        <h2>خريطة الأسمرات</h2>
+        <button id="btn-map-close" aria-label="قفل">✕</button>
+      </div>
+      <canvas id="map-canvas" width="640" height="640"></canvas>
+      <div class="map-foot">دوس في أي مكان ترجع للّعب</div>
     </div>
   </div>
 
@@ -117,6 +138,7 @@
       <h2>وقفة</h2>
       <button id="btn-resume">كمّل</button>
       <button id="btn-restart" class="ghost">من الأول</button>
+      <button id="btn-home" class="ghost">الواجهة الرئيسية</button>
     </div>
   </div>
 
